@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/gagan/OneDrive/Documents/Gagan/SQL/Retail_store.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="125"/><column_width id="3" width="1970"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,12:mainRetail_Sales"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Retail_Sales" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="143"/><column index="2" value="93"/><column index="3" value="93"/><column index="4" value="117"/><column index="5" value="70"/><column index="6" value="52"/><column index="7" value="88"/><column index="8" value="75"/><column index="9" value="136"/><column index="10" value="52"/><column index="11" value="95"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Retail_sales" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="143"/><column index="2" value="93"/><column index="3" value="93"/><column index="4" value="117"/><column index="5" value="70"/><column index="6" value="52"/><column index="7" value="85"/><column index="8" value="82"/><column index="9" value="136"/><column index="10" value="52"/><column index="11" value="95"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1">SELECT * from Retail_Sales limit 10
+
+SELECT count(*) from Retail_Sales
+
+Select * from Retail_Sales WHERE transactions_id IS NULL
+
+Select * from Retail_Sales WHERE sale_date IS NULL
+
+--check null values
+Select * from Retail_Sales 
+WHERE  
+	transactions_id IS NULL
+	OR
+	sale_date IS NULL
+	OR
+	sale_time IS NULL
+	OR
+	customer_id IS NULL
+	OR 
+	gender IS NULL
+	OR
+	age IS NULL
+	OR
+	category IS NULL
+	OR
+	quantiy IS NULL
+	OR
+	price_per_unit IS NULL
+	OR
+	cogs IS NULL
+	OR 
+	total_sale IS NULL
+--delete data 
+DELETE FROM Retail_Sales
+WHERE
+		transactions_id IS NULL
+	OR
+	sale_date IS NULL
+	OR
+	sale_time IS NULL
+	
+	OR
+	customer_id IS NULL
+	OR 
+	gender IS NULL
+	OR
+	age IS NULL
+	OR
+	category IS NULL
+	OR
+	quantiy IS NULL
+	OR
+	price_per_unit IS NULL
+	OR
+	cogs IS NULL
+	OR 
+	total_sale IS NULL
+	
+	</sql><sql name="data exploration">--how many sales we have 
+SELECT count(*) AS TOTAL_SALES FROM Retail_Sales
+
+--HOW MANY CUSTOMERS WE HAVE
+SELECT count(DISTINCT(customer_id)) as Total_Customer FROM Retail_Sales
+
+--How many category
+SELECT DISTINCT(category) as distinct_category FROM Retail_Sales
+
+
+</sql><sql name="DATA ANALYSIS">--data analysis queries
+
+--Q1 Write a sql query to retrieve all columns for sales made on '2022-11-05
+SELECT * FROM Retail_Sales WHERE sale_date='2022-11-05';
+
+--Q2 Write SQL query to retrieve all transaction where category is clothing and the quantity sold is more than 10
+SELECT * FROM Retail_Sales WHERE category= 'Clothing' AND quantiy &gt;=3 AND DATE(sale_date) &gt;= '2022-11-01' AND DATE(sale_date) &lt; '2022-12-01';
+
+--Q3 Total sales for each category
+SELECT category, Sum(total_sale) FROM Retail_Sales GROUP BY category;
+
+--Q4 Avg age of customer getting beauty product
+SELECT round(avg(age)) FROM Retail_Sales WHERE category='Beauty';
+
+SELECT * FROM Retail_Sales WHERE total_sale &gt; 1000;
+
+SELECT category, gender, count(*) AS Total_Transaction from Retail_Sales GROUP BY category, gender;
+
+S   strftime('%Y', sale_date) AS Year, strftime('%m', sale_date) AS Month, sum(total_sale)
+FROM Retail_Sales GROUP BY Year, Month ORDER BY 1,3 Desc;any other</sql><sql name="SQL 5">SELECT Year, Month, MAX(Avg_Total_Sale) AS Max_total_sale
+FROM ( SELECT strftime('%Y', sale_date) AS Year, strftime('%m', sale_date) AS Month, avg(total_sale) AS Avg_Total_Sale
+		FROM Retail_Sales GROUP BY Year, Month ) GROUP BY Year ;
+		</sql><sql name="SQL 6">SELECT customer_id, sum(total_sale) AS Total_sale 
+FROM Retail_Sales GROUP BY customer_id ORDER BY Total_sale DESC LIMIT 10;</sql><sql name="SQL 7">SELECT category, count(DISTINCT customer_id)
+FROM Retail_Sales GROUP BY category</sql><sql name="SQL 8">WITH hourly_sale
+AS
+(
+SELECT * , 
+	CASE
+		WHEN CAST(strftime('%H', sale_time) AS INTEGER)&lt; 12 THEN 'Morning' 
+		WHEN CAST(strftime('%H', sale_time)AS INTEGER) BETWEEN 12 and 17 THEN 'Afternoon'
+		ELSE 'Evening'
+	END AS Shift	
+FROM Retail_Sales 
+)
+SELECT Shift, count(*) as total_order FROM hourly_sale
+GROUP BY Shift;</sql><current_tab id="3"/></tab_sql></sqlb_project>
